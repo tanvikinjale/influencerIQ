@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+pymongo
+python-dotenv
+python-jose[cryptography]
+joblib
+scikit-learn
+sentence-transformers
+matplotlib
+pandas 
+seaborn
+google-api-python-client
+google-generativeai
+vaderSentiment
+
+

@@ -1,0 +1,37 @@
+# ========== PYTHON / FASTAPI (backend) ==========
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.log
+venv/
+env/
+.venv/
+.Python
+*.sqlite3
+*.db
+*.egg-info/
+dist/
+build/
+backend/app/models/sarcasm_aware_sentiment_model/
+backend/app/models/sarcasm_aware_sentiment_tokenizer/
+
+
+
+# ========== REACT (frontend) ==========
+node_modules/
+*.log
+.env.local
+.env.development
+.env.production
+build/
+dist/
+.cache/
+.npm/
+
+# ========== OS / EDITOR FILES ==========
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
