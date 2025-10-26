@@ -13,6 +13,10 @@ from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 import sys
 import pickle
+import os
+import base64
+from dotenv import load_dotenv
+load_dotenv()
 
 # ----------------------
 # Initialize Router
@@ -72,7 +76,9 @@ sent_tokenizer = None
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 label_map = {0: "negative", 1: "neutral", 2: "positive"}
 
-YOUTUBE_API_KEY = "AIzaSyAGzED9S1a-M8lqUEaqqlIedyDWorAjT8g"
+#YOUTUBE_API_KEY = "AIzaSyAGzED9S1a-M8lqUEaqqlIedyDWorAjT8g"
+YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY")
+
 youtube = build('youtube', 'v3', developerKey=YOUTUBE_API_KEY)
 
 # ----------------------
@@ -289,7 +295,7 @@ def analyze_with_hybrid_approach(comments):
 # ----------------------
 # Improved YouTube Comments Fetcher
 # ----------------------
-def fetch_top_video_comments(channel_id, max_videos=5, max_comments=50):
+def fetch_top_video_comments(channel_id, max_videos=5, max_comments=10):
     """Fetch top videos and their comments with error handling"""
     comments = []
     
@@ -385,7 +391,7 @@ def analyze_sentiment(req: SentimentRequest):
 
     try:
         # Fetch comments
-        comments = fetch_top_video_comments(req.channel_id, max_videos=5, max_comments=50)
+        comments = fetch_top_video_comments(req.channel_id, max_videos=5, max_comments=100)
         
         if not comments:
             raise HTTPException(status_code=404, detail="No comments found for this channel")

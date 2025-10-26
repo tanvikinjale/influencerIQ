@@ -7,6 +7,8 @@ import pandas as pd
 import io
 import os
 import base64
+from dotenv import load_dotenv
+load_dotenv()
 
 script_dir = os.path.dirname(os.path.abspath(__file__))
 model_path = os.path.join(script_dir, '..', 'models', 'youtube_category_model.pkl')
@@ -16,7 +18,9 @@ model_path = os.path.normpath(model_path)
 # file_path = 'C:\\Users\\tanvi kinjale\\OneDrive\\Desktop\\projects\\influencer projects\\contentClassifier\\youtube_category_model.pkl'
 model = joblib.load(model_path)
 
-YOUTUBE_API_KEY = "AIzaSyAGzED9S1a-M8lqUEaqqlIedyDWorAjT8g"
+# YOUTUBE_API_KEY = "AIzaSyAGzED9S1a-M8lqUEaqqlIedyDWorAjT8g"
+YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY")
+
 youtube = build('youtube', 'v3', developerKey=YOUTUBE_API_KEY)
 
 router = APIRouter()

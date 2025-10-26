@@ -48,7 +48,7 @@ const Results = () => {
   if (!data || !categoryData)
     return <p className="text-center text-gray-400">Loading channel details...</p>;
 
-  const { channel_info, videos, engagement_rate, base_rating } = data;
+  const { channel_info, videos, engagement_rate, base_rating,sponsorship_penalty,toxicity_penalty,final_rating } = data;
   const { category_distribution_chart } = categoryData;
 
 
@@ -86,6 +86,24 @@ const Results = () => {
           <p className="text-sm text-blue-200">Base Rating</p>
           <p className="text-2xl font-extrabold text-blue-100 mt-2">
             {base_rating}
+          </p>
+        </div>
+        <div className="flex-1 bg-gradient-to-br from-white/5 to-white/3 p-4 rounded-2xl border border-white/10 shadow-lg">
+          <p className="text-sm text-blue-200">Sponsorship Penalty</p>
+          <p className="text-2xl font-extrabold text-blue-100 mt-2">
+            {sponsorship_penalty}
+          </p>
+        </div>
+        <div className="flex-1 bg-gradient-to-br from-white/5 to-white/3 p-4 rounded-2xl border border-white/10 shadow-lg">
+          <p className="text-sm text-blue-200">Toxicity Penalty</p>
+          <p className="text-2xl font-extrabold text-blue-100 mt-2">
+            {toxicity_penalty}
+          </p>
+        </div>
+         <div className="flex-1 bg-gradient-to-br from-white/5 to-white/3 p-4 rounded-2xl border border-white/10 shadow-lg">
+          <p className="text-sm text-blue-200">Final Rating</p>
+          <p className="text-2xl font-extrabold text-blue-100 mt-2">
+            {final_rating}
           </p>
         </div>
       </div>

@@ -4,7 +4,7 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from fastapi import FastAPI
 from app.routes.influencers import router as influencers_router
 from app.routes.category import router as category_router
-from app.routes.sentiment import router as comments_router
+from app.routes.comments import router as comments_router
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 import uvicorn

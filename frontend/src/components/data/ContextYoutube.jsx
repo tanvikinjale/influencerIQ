@@ -8,7 +8,7 @@ const YouTubeContext = createContext();
 export const useYouTube = () => useContext(YouTubeContext);
 
 // API Key
-const YOUTUBE_API_KEY = "AIzaSyAObHeyLH8-1wdfXcf35bmvQ5AsLyRf3xw";
+const YOUTUBE_API_KEY = "AIzaSyD2tTIMQlPhi6MKGCBuGPsricn7ZwVuL5E";
 
 export const YouTubeProvider = ({ children }) => {
   const [channels, setChannels] = useState([]);
